@@ -267,3 +267,54 @@ const PHOTOS_SHEET_GID='768932843'; // opcional: número que sale tras "gid=" en
     }catch(e){}
   })();
 })();
+
+/* ===== Galería de vídeos (pestaña "Vídeos" de la misma hoja de Google Sheets) =====
+   Columnas de la pestaña: Título | Enlace
+   - Título: texto que se verá en la galería.
+   - Enlace: dirección del vídeo (https://...), de Google Fotos o YouTube.
+   Cada fila nueva añadida a la hoja aparece como vídeo en la galería. */
+const VIDEOS_SHEET_TAB='Vídeos';
+(function(){
+  const list=document.getElementById('gallery-videos');
+  if(!list) return;
+  const norm=v=>String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+  function parseCSV(text){
+    const rows=[];let row=[],cur='',q=false;
+    for(let i=0;i<text.length;i++){
+      const c=text[i];
+      if(q){ if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+      else if(c==='"') q=true;
+      else if(c===','){row.push(cur);cur='';}
+      else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n')i++; row.push(cur);cur='';rows.push(row);row=[]; }
+      else cur+=c;
+    }
+    if(cur!==''||row.length){row.push(cur);rows.push(row);}
+    return rows.filter(r=>r.some(c=>String(c).trim()!==''));
+  }
+  function addVideos(rows){
+    if(rows.length<2) return;
+    const h=rows[0].map(norm);
+    const iT=h.findIndex(x=>/^titulo|^partido|^nombre|^texto/.test(x)), iL=h.findIndex(x=>/^enlace|^link|^url/.test(x));
+    if(iT<0||iL<0) return;
+    rows.slice(1).forEach(r=>{
+      const title=(r[iT]||'').trim(), url=(r[iL]||'').trim();
+      if(!title||!/^https?:\/\//i.test(url)) return;
+      if([...list.querySelectorAll('a')].some(a=>a.getAttribute('href')===url)) return;
+      const li=document.createElement('li');
+      li.className='media-item';
+      const a=document.createElement('a');
+      a.href=url;a.target='_blank';a.rel='noopener';
+      const icon=document.createElement('span');icon.className='media-icon';icon.textContent='▶';
+      const txt=document.createElement('span');txt.textContent=title;
+      a.append(icon,txt);li.appendChild(a);list.appendChild(li);
+    });
+  }
+  const base='https://docs.google.com/spreadsheets/d/'+RESULTS_SHEET_ID;
+  (async function(){
+    try{
+      const r=await fetch(base+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(VIDEOS_SHEET_TAB)+'&_='+Date.now());
+      if(!r.ok) return;
+      addVideos(parseCSV(await r.text()));
+    }catch(e){}
+  })();
+})();
