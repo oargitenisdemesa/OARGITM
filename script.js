@@ -120,7 +120,6 @@ const RESULTS_SHEET_TAB=''; // nombre de la pestaña; vacío = primera pestaña
     if(ix.home<0||ix.away<0) return {matches:[],sections:{}};
     const out=[], sections={};
     let section=0;
-    sections={}; // el título de primera vuelta siempre aparece al inicio
     rows.slice(hi+1).forEach(r=>{
       // Detección de PRIMERA/SEGUNDA VUELTA en cualquier celda de la fila
       const rowText=clean(r.join(' ')).toUpperCase();
