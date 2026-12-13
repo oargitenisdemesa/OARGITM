@@ -123,7 +123,7 @@ const RESULTS_SHEET_TAB=''; // nombre de la pestaña; vacío = primera pestaña
     rows.slice(hi+1).forEach(r=>{
       // Detección de PRIMERA/SEGUNDA VUELTA en cualquier celda de la fila
       const rowText=clean(r.join(' ')).toUpperCase();
-      const fm=rowText.match(/FASE\s+REGULAR\s+(\d+)/);
+      const fm=rowText.replace(/[^A-Z0-9 ]/g,' ').match(/FASE\s+REGULAR\s+(\d+)/);
       if(fm){ section=Number(fm[1])-1; sections[section]='FASE REGULAR '+fm[1]; }
       const home=clean(r[ix.home]), away=clean(r[ix.away]);
       if(!home||!away) return;
