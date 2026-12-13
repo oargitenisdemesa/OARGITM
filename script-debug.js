@@ -119,6 +119,7 @@ const RESULTS_SHEET_TAB=''; // nombre de la pestaña; vacío = primera pestaña
       as:col(h,[/(puntos|sets|tantos).*visitante/,/visitante.*(puntos|sets|tantos)/])
     };
     if(ix.home<0||ix.away<0) return {matches:[],sections:{}};
+    window.__rows=rows.slice(0,4).map(r=>JSON.stringify(r.slice(0,2))+' hi='+hi).join(' || ');
     const out=[], sections={};
     let section=0;
     rows.slice(hi+1).forEach(r=>{
@@ -159,7 +160,7 @@ const RESULTS_SHEET_TAB=''; // nombre de la pestaña; vacío = primera pestaña
     summary.innerHTML=[['results.played',c.played],['results.won',c.win],['results.drawn',c.draw],['results.lost',c.loss]]
       .map(x=>'<div><b>'+x[1]+'</b><span>'+esc(t(x[0]))+'</span></div>').join('');
     const hstyle='margin:1.4rem 0 .6rem;font-size:1.1rem;letter-spacing:.08em';
-    summary.insertAdjacentHTML('afterend','<p style="font-size:12px">DEBUG: matches='+matches.length+' headings='+matches.filter(m=>m.heading).map(m=>m.label).join(' | ')+' lastError='+(window.__err||'none')+'</p>');
+    summary.insertAdjacentHTML('afterend','<p style="font-size:12px">DEBUG: matches='+matches.length+' headings='+matches.filter(m=>m.heading).map(m=>m.label).join(' | ')+' lastError='+(window.__err||'none')+' ROWS='+(window.__rows||'')+'</p>');
     if(!shown.some(m=>!m.heading)){
       list.innerHTML=shown.filter(m=>m.heading).map(m=>'<h3 class="res-section" style="'+hstyle+'">'+esc(m.label)+'</h3>').join('')
         +'<p class="res-msg">'+esc(t('results.empty'))+'</p>';
