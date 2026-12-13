@@ -120,6 +120,8 @@ const RESULTS_SHEET_TAB=''; // nombre de la pestaña; vacío = primera pestaña
     if(ix.home<0||ix.away<0) return {matches:[],sections:{}};
     const out=[], sections={};
     let section=0;
+    // "FASE REGULAR 1" puede venir unido a la fila de cabecera (Google lo fusiona con "Equipo")
+    rows[hi].forEach(cell=>{const m=clean(cell).toUpperCase().match(/FASE\s*REGULAR\s*(\d+)/); if(m) out.push({heading:true,section:Number(m[1])-1,label:'FASE REGULAR '+m[1]});});
     rows.slice(hi+1).forEach(r=>{
       // Detección de PRIMERA/SEGUNDA VUELTA en cualquier celda de la fila
       let fm=null;
