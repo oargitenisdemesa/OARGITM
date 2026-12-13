@@ -120,12 +120,12 @@ const RESULTS_SHEET_TAB=''; // nombre de la pestaña; vacío = primera pestaña
     if(ix.home<0||ix.away<0) return {matches:[],sections:{}};
     const out=[], sections={};
     let section=0;
-    sections[0]='PRIMERA VUELTA'; // el título de primera vuelta siempre aparece al inicio
+    sections={}; // el título de primera vuelta siempre aparece al inicio
     rows.slice(hi+1).forEach(r=>{
       // Detección de PRIMERA/SEGUNDA VUELTA en cualquier celda de la fila
       const rowText=clean(r.join(' ')).toUpperCase();
-      const vm=rowText.match(/(PRIMERA|SEGUNDA)\s+VUELTA/);
-      if(vm){ section = vm[1]==='PRIMERA' ? 0 : 1; sections[section]=vm[0]; }
+      const fm=rowText.match(/FASE\s+REGULAR\s+(\d+)/);
+      if(fm){ section=Number(fm[1])-1; sections[section]='FASE REGULAR '+fm[1]; }
       const home=clean(r[ix.home]), away=clean(r[ix.away]);
       if(!home||!away) return;
       const num=i=>{const v=i>=0?clean(r[i]):'';return v!==''&&!isNaN(v)?Number(v):null;};
