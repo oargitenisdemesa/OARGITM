@@ -1,6 +1,6 @@
 const translations = {
   es: {
-    'nav.home':'Inicio','nav.results':'Resultados','results.kicker':'TEMPORADA 2026-2027','results.title':'Resultados','results.sub':'Resultados de Oargi A y Oargi B, actualizados jornada a jornada.','results.all':'Todos','results.played':'Jugados','results.won':'Victorias','results.drawn':'Empates','results.lost':'Derrotas','results.win':'Victoria','results.draw':'Empate','results.loss':'Derrota','results.pending':'Pendiente','results.round':'Jornada','results.loading':'Cargando resultados…','results.error':'No se han podido cargar los resultados en este momento. Inténtalo de nuevo más tarde.','results.empty':'Todavía no hay partidos para mostrar.','nav.club':'El Club','nav.teams':'Equipos','nav.training':'Entrenamientos','nav.news':'Noticias','nav.gallery':'Galería','nav.contact':'Contacto',
+    'nav.home':'Inicio','nav.results':'Resultados','results.kicker':'TEMPORADA 2026-2027','results.title':'Resultados','results.sub':'Resultados de Oargi A y Oargi B, actualizados jornada a jornada.','results.all':'Todos','results.played':'Jugados','results.won':'Victorias','results.drawn':'Empates','results.lost':'Derrotas','results.win':'Victoria','results.draw':'Empate','results.loss':'Derrota','results.pending':'Pendiente','results.round':'Jornada','results.phase':'FASE REGULAR','results.loading':'Cargando resultados…','results.error':'No se han podido cargar los resultados en este momento. Inténtalo de nuevo más tarde.','results.empty':'Todavía no hay partidos para mostrar.','nav.club':'El Club','nav.teams':'Equipos','nav.training':'Entrenamientos','nav.news':'Noticias','nav.gallery':'Galería','nav.contact':'Contacto',
     'menu.open':'Abrir menú','hero.siteTitle':'Oargi T.M.','eyebrow':'TOLOSA · GIPUZKOA · EUSKADI','hero.title1':'Pasión, competición','hero.title2':'y tenis de mesa desde los años 80','hero.text':'Pasión, competición y tenis de mesa desde los años 80','hero.cta':'Conoce nuestros equipos','join':'Únete al club','hero.badge':'TENIS DE MESA · DESDE LOS AÑOS 80',
     'club.kicker':'OARGI MENDI ELKARTEA','club.title':'Un club con historia y futuro','club.p1':'Oargi Mendi Elkartea es una asociación privada sin ánimo de lucro. Dentro de sus distintas modalidades deportivas, esta web se centra en la actividad de tenis de mesa.','club.p2':'La práctica federada comenzó en los años 80 y desde entonces el club ha participado en competiciones provinciales, autonómicas y estatales. Oargi apuesta por un deporte abierto, inclusivo y con especial impulso al deporte femenino.',
     'teams.kicker':'COMPETICIÓN','teams.title':'Nuestros equipos','teams.sub':'Dos equipos, una misma pasión.','team.opens':'Open 1 y 2','team.consult':'Consulta de resultados, calendario y clasificación →',
@@ -13,7 +13,7 @@ const translations = {
     'footer.admin':'Administración','footer':'© Oargi T.M. · Tolosa, Gipuzkoa'
   },
   eu: {
-    'nav.home':'Hasiera','nav.results':'Emaitzak','results.kicker':'2026-2027 DENBORALDIA','results.title':'Emaitzak','results.sub':'Oargi A eta Oargi B taldeen emaitzak, jardunaldiz jardunaldi eguneratuta.','results.all':'Denak','results.played':'Jokatuak','results.won':'Garaipenak','results.drawn':'Berdinketak','results.lost':'Porrotak','results.win':'Garaipena','results.draw':'Berdinketa','results.loss':'Porrota','results.pending':'Zain','results.round':'Jardunaldia','results.loading':'Emaitzak kargatzen…','results.error':'Une honetan ezin izan dira emaitzak kargatu. Saiatu berriro geroago.','results.empty':'Oraindik ez dago erakusteko partidarik.','nav.club':'Kluba','nav.teams':'Taldeak','nav.training':'Entrenamenduak','nav.news':'Albisteak','nav.gallery':'Galeria','nav.contact':'Kontaktua',
+    'nav.home':'Hasiera','nav.results':'Emaitzak','results.kicker':'2026-2027 DENBORALDIA','results.title':'Emaitzak','results.sub':'Oargi A eta Oargi B taldeen emaitzak, jardunaldiz jardunaldi eguneratuta.','results.all':'Denak','results.played':'Jokatuak','results.won':'Garaipenak','results.drawn':'Berdinketak','results.lost':'Porrotak','results.win':'Garaipena','results.draw':'Berdinketa','results.loss':'Porrota','results.pending':'Zain','results.round':'Jardunaldia','results.phase':'ERREGULAR FASEA','results.loading':'Emaitzak kargatzen…','results.error':'Une honetan ezin izan dira emaitzak kargatu. Saiatu berriro geroago.','results.empty':'Oraindik ez dago erakusteko partidarik.','nav.club':'Kluba','nav.teams':'Taldeak','nav.training':'Entrenamenduak','nav.news':'Albisteak','nav.gallery':'Galeria','nav.contact':'Kontaktua',
     'menu.open':'Menua ireki','hero.siteTitle':'Oargi T.M.','eyebrow':'TOLOSA · GIPUZKOA · EUSKADI','hero.title1':'Pasioa, lehia','hero.title2':'eta mahai-tenisa 80ko hamarkadatik','hero.text':'Pasioa, lehia eta mahai-tenisa 80ko hamarkadatik','hero.cta':'Ezagutu gure taldeak','join':'Egin bat klubarekin','hero.badge':'MAHAI-TENISA · 80KO HAMARKADATIK',
     'club.kicker':'OARGI MENDI ELKARTEA','club.title':'Historia eta etorkizuna duen kluba','club.p1':'Oargi Mendi Elkartea irabazi-asmorik gabeko elkarte pribatua da. Kirol modalitate ezberdinen artean, webgune honek mahai-teniseko jardueran jartzen du arreta.','club.p2':'Federatutako jarduera 80ko hamarkadan hasi zen eta ordutik klubak lurraldeko, autonomia erkidegoko eta estatuko txapelketetan parte hartu du. Oargik kirol irekia eta inklusiboa sustatzen du, eta emakumeen kirola bereziki bultzatzen du.',
     'teams.kicker':'LEHIAKETA','teams.title':'Gure taldeak','teams.sub':'Bi talde, pasio bera.','team.opens':'Open 1 eta 2','team.consult':'Emaitzak, egutegia eta sailkapena kontsultatu →',
@@ -121,12 +121,12 @@ const RESULTS_SHEET_TAB=''; // nombre de la pestaña; vacío = primera pestaña
     const out=[], sections={};
     let section=0;
     // "FASE REGULAR 1" puede venir unido a la fila de cabecera (Google lo fusiona con "Equipo")
-    rows[hi].forEach(cell=>{const m=clean(cell).toUpperCase().match(/FASE\s*REGULAR\s*(\d+)/); if(m) out.push({heading:true,section:Number(m[1])-1,label:'FASE REGULAR '+m[1]});});
+    rows[hi].forEach(cell=>{const m=clean(cell).toUpperCase().match(/FASE\s*REGULAR\s*(\d+)/); if(m) out.push({heading:true,section:Number(m[1])-1,phase:m[1]});});
     rows.slice(hi+1).forEach(r=>{
       // Detección de PRIMERA/SEGUNDA VUELTA en cualquier celda de la fila
       let fm=null;
       for(const cell of r){ const m=clean(cell).toUpperCase().match(/FASE\s*REGULAR\s*(\d+)/); if(m){fm=m;break;} }
-      if(fm){ section=Number(fm[1])-1; out.push({heading:true,section,label:'FASE REGULAR '+fm[1]}); return; }
+      if(fm){ section=Number(fm[1])-1; out.push({heading:true,section,phase:fm[1]}); return; }
       const home=clean(r[ix.home]), away=clean(r[ix.away]);
       if(!home||!away) return;
       const num=i=>{const v=i>=0?clean(r[i]):'';return v!==''&&!isNaN(v)?Number(v):null;};
@@ -161,13 +161,13 @@ const RESULTS_SHEET_TAB=''; // nombre de la pestaña; vacío = primera pestaña
       .map(x=>'<div><b>'+x[1]+'</b><span>'+esc(t(x[0]))+'</span></div>').join('');
     const hstyle='margin:1.4rem 0 .6rem;font-size:1.1rem;letter-spacing:.08em';
     if(!shown.some(m=>!m.heading)){
-      list.innerHTML=shown.filter(m=>m.heading).map(m=>'<h3 class="res-section" style="'+hstyle+'">'+esc(m.label)+'</h3>').join('')
+      list.innerHTML=shown.filter(m=>m.heading).map(m=>'<h3 class="res-section" style="'+hstyle+'">'+esc(t('results.phase')+' '+m.phase)+'</h3>').join('')
         +'<p class="res-msg">'+esc(t('results.empty'))+'</p>';
       return;
     }
     let html='';
     shown.forEach(m=>{
-      if(m.heading){ html+='<h3 class="res-section" style="'+hstyle+'">'+esc(m.label)+'</h3>'; return; }
+      if(m.heading){ html+='<h3 class="res-section" style="'+hstyle+'">'+esc(t('results.phase')+' '+m.phase)+'</h3>'; return; }
       const score=m.status==='pending'?'– : –':m.hs+' – '+m.as;
       const hw=m.status!=='pending'&&m.hs>m.as, aw=m.status!=='pending'&&m.as>m.hs;
       const meta=[fmtDate(m.date),m.time].filter(Boolean).join(' · ');
